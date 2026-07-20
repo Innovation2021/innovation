@@ -1,0 +1,256 @@
+/* ==========================================================================
+   COMPONENT: Modern Hero Carousel (inno.carousel.min.css)
+   ========================================================================== */
+
+.modern-carousel {
+    position: relative;
+    margin: 100px auto 2rem; /* Separación limpia del header fijo */
+    max-width: 1440px;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15);
+    background-color: #f1f5f9;
+}
+
+/* Contenedor del viewport y los elementos */
+.carousel-viewport {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 60vh;
+    min-height: 400px;
+    max-height: 600px;
+    will-change: transform; /* Optimización de rendimiento en hardware */
+}
+
+.carousel-item {
+    position: relative;
+    flex: 0 0 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Imágenes optimizadas y fluidas */
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efecto sutil de zoom cuando el slide está activo */
+.carousel-item.active .carousel-image {
+    transform: scale(1.03);
+}
+
+/* Barra de progreso de auto-reproducción superior */
+.progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: var(--secondary, #0071bc);
+    z-index: 10;
+    transition: width 5s linear; /* Sincronizado con los 5000ms del JS */
+}
+
+/* ==========================================================================
+   CONTROLES Y FLECHAS DE NAVEGACIÓN
+   ========================================================================== */
+.carousel-controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    pointer-events: none; /* Evita bloquear clics en la imagen */
+    z-index: 5;
+}
+
+.control-btn {
+    pointer-events: all; /* Activa los clics solo en los botones */
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn:hover {
+    background: var(--secondary, #0071bc);
+    transform: scale(1.08);
+}
+
+.control-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--primary, #601b35);
+    transition: fill 0.3s ease;
+}
+
+.control-btn:hover svg {
+    fill: #ffffff;
+}
+
+/* ==========================================================================
+   PUNTOS DE NAVEGACIÓN INFERIOR (Dots dinámicos generados por tu JS)
+   ========================================================================== */
+.carousel-nav {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.75rem;
+    z-index: 5;
+    background: rgba(26, 54, 84, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-dot.active {
+    background: #ffffff;
+    width: 24px; /* Efecto expandido moderno para el slide activo */
+    border-radius: 5px;
+}
+
+/* ==========================================================================
+   ADAPTABILIDAD RESPONSIVA (Mobile & Tablets)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .carousel-viewport {
+        height: 45vh;
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    .modern-carousel {
+        border-radius: 0;
+        margin-top: 65px; /* Ajustado al alto exacto del menú responsive */
+    }
+
+    .carousel-viewport {
+        height: 35vh;
+        min-height: 280px;
+    }
+
+    .carousel-controls {
+        padding: 0 0.75rem;
+    }
+
+    .control-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .carousel-nav {
+        bottom: 1rem;
+        padding: 0.4rem 0.8rem;
+    }
+}
+
+/* ==========================================================================
+   SECCIÓN DE EQUIPO / SHOWCASE (CORRECCIÓN DE IMÁGENES)
+   ========================================================================== */
+
+/* 1. CONTENEDOR DE LA IMAGEN */
+.product-visual {
+    position: relative;
+    width: 130px;         /* Tamaño moderado e ideal para fotos de perfil/avatar */
+    height: 130px;        /* Debe ser igual al ancho para mantener un círculo perfecto */
+    margin: 0 auto 1.5rem; /* Centra el contenedor horizontalmente y añade espacio abajo */
+    border-radius: 50%;   /* Convierte el contenedor en un círculo profesional */
+    overflow: hidden;     /* Recorta cualquier parte de la foto que se salga del círculo */
+    border: 3px solid #0071bc; /* Añade un anillo elegante con el azul de tu marca */
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+/* 2. LA IMAGEN INTERNA (FOTO O ICONO SVGs) */
+.product-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;    /* ¡CLAVE! Hace que las fotos reales se adapten sin estirarse ni aplastarse */
+    object-position: center top; /* Centra el enfoque en el rostro de la persona */
+    transition: transform 0.3s ease;
+}
+
+/* Si usas un archivo SVG como 'accounting-icon.svg' y quieres que tenga un margen interno */
+img[src$=".svg"].product-icon {
+    object-fit: contain;  /* Mantiene la proporción del vector */
+    padding: 1.5rem;      /* Le da un respiro al icono para que no toque los bordes */
+}
+
+/* 3. FONDO DECORATIVO EFECTO HOVER (Efecto que ya tenías en tu código base) */
+.product-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 113, 188, 0.1);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+    pointer-events: none; /* Permite que el mouse interactúe directamente con la tarjeta */
+}
+
+/* Interacciones premium al pasar el cursor sobre la tarjeta del integrante */
+.erp-product-card:hover .product-icon {
+    transform: scale(1.1); /* Efecto zoom suave y moderno en la foto */
+}
+
+.erp-product-card:hover .product-bg {
+    opacity: 1; /* Activa el tinte azul suave sobre la imagen */
+}
+
+/* Estilos complementarios para el texto de la tarjeta */
+.erp-product-card {
+    text-align: center;
+    background: #ffffff;
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.erp-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.product-title {
+    color: #1a3654;
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+}
+
+.product-edition {
+    color: #0071bc; /* Destaca el cargo con el azul corporativo */
+    font-weight: 600;
+    font-size: 0.9rem;
+}
